@@ -163,11 +163,7 @@ export class BookingExecutionService {
         .find({
           assignedPartnerId: partnerId,
           status: {
-            $in: [
-              ...DASHBOARD_UPCOMING_STATUSES,
-              'completed',
-              'cancelled',
-            ],
+            $in: [...DASHBOARD_UPCOMING_STATUSES, 'completed', 'cancelled'],
           },
         })
         .sort({ updatedAt: -1 })

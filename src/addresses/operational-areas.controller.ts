@@ -10,15 +10,24 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
+import { AdminAuthGuard } from '../admin-auth/admin-auth.guard';
 import { CreateOperationalAreaDto } from './dto/create-operational-area.dto';
 import { UpdateOperationalAreaDto } from './dto/update-operational-area.dto';
 import { OperationalAreasService } from './operational-areas.service';
 import { OperationalArea } from './schemas/operational-area.schema';
 
-@ApiTags('operational-areas')
-@Controller('operational-areas')
+@ApiTags('Admin - Operational Areas')
+@ApiBearerAuth()
+@UseGuards(AdminAuthGuard)
+@Controller('admin/operational-areas')
 export class OperationalAreasController {
   constructor(
     private readonly operationalAreasService: OperationalAreasService,
