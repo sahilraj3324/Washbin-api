@@ -18,6 +18,7 @@ import { PartnersModule } from '../partners/partners.module';
 import { Service, ServiceSchema } from '../services/schemas/service.schema';
 import { ServicesModule } from '../services/services.module';
 import { AdminAuthGuard } from '../admin-auth/admin-auth.guard';
+import { FirebaseModule } from '../firebase/firebase.module';
 import { Admin, AdminSchema } from './admin.schema';
 import { AdminCategoriesController } from './admin-categories.controller';
 import { AdminBookingsController } from './admin-bookings.controller';
@@ -27,6 +28,8 @@ import { AdminDataService } from './admin-data.service';
 import { AdminPartnersController } from './admin-partners.controller';
 import { AdminServicesController } from './admin-services.controller';
 import { AdminService } from './admin.service';
+import { AdminUploadsController } from './admin-uploads.controller';
+import { AdminUploadsService } from './admin-uploads.service';
 
 @Module({
   imports: [
@@ -53,6 +56,7 @@ import { AdminService } from './admin.service';
     PartnersModule,
     CategoriesModule,
     ServicesModule,
+    FirebaseModule,
   ],
   controllers: [
     AdminCustomersController,
@@ -62,8 +66,14 @@ import { AdminService } from './admin.service';
     AdminPartnersController,
     AdminBookingsController,
     OperationalAreasController,
+    AdminUploadsController,
   ],
-  providers: [AdminService, AdminAuthGuard, AdminDataService],
+  providers: [
+    AdminService,
+    AdminAuthGuard,
+    AdminDataService,
+    AdminUploadsService,
+  ],
   exports: [AdminService],
 })
 export class AdminModule {}

@@ -58,3 +58,5 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Vercel env import file (contains secrets, delete after importing)
 vercel.env
+.vercel
+.env*
