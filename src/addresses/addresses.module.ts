@@ -5,7 +5,6 @@ import { Customer, CustomerSchema } from '../customers/customer.schema';
 import { Service, ServiceSchema } from '../services/schemas/service.schema';
 import { AddressesController } from './addresses.controller';
 import { AddressesService } from './addresses.service';
-import { OperationalAreasController } from './operational-areas.controller';
 import { OperationalAreasService } from './operational-areas.service';
 import { Address, AddressSchema } from './schemas/address.schema';
 import {
@@ -26,7 +25,7 @@ import {
     // Provides CustomerAuthGuard for the /me routes.
     CustomerAuthModule,
   ],
-  controllers: [AddressesController, OperationalAreasController],
+  controllers: [AddressesController],
   providers: [AddressesService, OperationalAreasService],
   exports: [AddressesService, OperationalAreasService],
 })

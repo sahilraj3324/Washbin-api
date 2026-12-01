@@ -19,8 +19,7 @@ import type { PartnerDashboard } from './booking-execution.service';
 import { VerifyStartOtpDto } from './dto/verify-start-otp.dto';
 import { Booking } from './schemas/booking.schema';
 
-const HISTORY_STATUSES = ['completed', 'cancelled'] as const;
-type PartnerHistoryStatus = (typeof HISTORY_STATUSES)[number];
+type PartnerHistoryStatus = 'completed' | 'cancelled';
 
 /**
  * What the partner does after accepting. One endpoint per step rather than a
