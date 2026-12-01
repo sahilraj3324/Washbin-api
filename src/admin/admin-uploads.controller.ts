@@ -8,10 +8,8 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { AdminAuthGuard } from '../admin-auth/admin-auth.guard';
-import {
-  AdminImageUpload,
-  AdminUploadsService,
-} from './admin-uploads.service';
+import { AdminUploadsService } from './admin-uploads.service';
+import type { AdminImageUpload } from './admin-uploads.service';
 
 @ApiTags('Admin - Uploads')
 @ApiBearerAuth()
@@ -33,7 +31,7 @@ export class AdminUploadsController {
   })
   @UseInterceptors(
     FileInterceptor('file', {
-      limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+      limits: { fileSize: 4 * 1024 * 1024, files: 1 },
     }),
   )
   uploadImage(@UploadedFile() file?: AdminImageUpload) {
