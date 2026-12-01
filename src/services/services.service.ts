@@ -4,8 +4,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, isValidObjectId, Model } from 'mongoose';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import {
+  Connection,
+  FilterQuery,
+  isValidObjectId,
+  Model,
+  Types,
+} from 'mongoose';
 import { Category } from '../categories/schemas/category.schema';
 import { CreateServiceDto } from './dto/create-service.dto';
 import { UpdateServiceDto } from './dto/update-service.dto';
@@ -25,6 +31,8 @@ export class ServicesService {
     private readonly serviceModel: Model<Service>,
     @InjectModel(Category.name)
     private readonly categoryModel: Model<Category>,
+    @InjectConnection()
+    private readonly connection: Connection,
   ) {}
 
   async create(dto: CreateServiceDto): Promise<Service> {
@@ -101,6 +109,7 @@ export class ServicesService {
 
   async remove(id: string): Promise<void> {
     this.assertValidId(id);
+    await this.assertNotInUse(id);
     const result = await this.serviceModel.findByIdAndDelete(id).exec();
 
     if (!result) {
@@ -138,6 +147,32 @@ export class ServicesService {
   private assertValidId(id: string): void {
     if (!isValidObjectId(id)) {
       throw new NotFoundException(`Service ${id} not found`);
+    }
+  }
+
+  /**
+   * Historical bookings and live partner/area configuration must keep their
+   * service reference. Deactivation is the safe retirement path for a service
+   * that has ever been used.
+   */
+  private async assertNotInUse(id: string): Promise<void> {
+    const serviceId = new Types.ObjectId(id);
+    const [booking, partnerService, operationalArea] = await Promise.all([
+      this.connection
+        .collection('bookings')
+        .findOne({ serviceId }, { projection: { _id: 1 } }),
+      this.connection
+        .collection('partner_services')
+        .findOne({ serviceId }, { projection: { _id: 1 } }),
+      this.connection
+        .collection('operational_areas')
+        .findOne({ serviceIds: serviceId }, { projection: { _id: 1 } }),
+    ]);
+
+    if (booking || partnerService || operationalArea) {
+      throw new ConflictException(
+        'This service is in use. Deactivate it instead of deleting it.',
+      );
     }
   }
 
