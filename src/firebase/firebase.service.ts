@@ -66,6 +66,21 @@ export class FirebaseService {
   }
 
   /**
+   * Firebase projects created at different times use different default bucket
+   * suffixes. An explicit env value always wins; otherwise callers may try
+   * both known defaults.
+   */
+  getStorageBucketNames(): string[] {
+    const configured = this.config.get<string>('FIREBASE_STORAGE_BUCKET');
+    if (configured?.trim()) {
+      return [configured.trim()];
+    }
+
+    const projectId = this.require('FIREBASE_PROJECT_ID');
+    return [`${projectId}.firebasestorage.app`, `${projectId}.appspot.com`];
+  }
+
+  /**
    * Whether the credentials are present. Push is best-effort, so callers use
    * this to skip sending rather than throwing in environments (tests, local)
    * where Firebase is not configured.
@@ -97,9 +112,7 @@ export class FirebaseService {
           clientEmail: this.require('FIREBASE_CLIENT_EMAIL'),
           privateKey: this.privateKey(),
         }),
-        storageBucket:
-          this.config.get<string>('FIREBASE_STORAGE_BUCKET') ??
-          `${this.require('FIREBASE_PROJECT_ID')}.firebasestorage.app`,
+        storageBucket: this.getStorageBucketNames()[0],
       },
       APP_NAME,
     );
