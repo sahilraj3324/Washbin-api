@@ -97,6 +97,9 @@ export class FirebaseService {
           clientEmail: this.require('FIREBASE_CLIENT_EMAIL'),
           privateKey: this.privateKey(),
         }),
+        storageBucket:
+          this.config.get<string>('FIREBASE_STORAGE_BUCKET') ??
+          `${this.require('FIREBASE_PROJECT_ID')}.firebasestorage.app`,
       },
       APP_NAME,
     );
