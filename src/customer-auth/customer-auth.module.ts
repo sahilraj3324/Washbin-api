@@ -6,6 +6,7 @@ import { FirebaseModule } from '../firebase/firebase.module';
 import { CustomerAuthController } from './customer-auth.controller';
 import { CustomerAuthGuard } from './customer-auth.guard';
 import { CustomerAuthService } from './customer-auth.service';
+import { CustomerProfileController } from './customer-profile.controller';
 
 @Module({
   imports: [
@@ -33,7 +34,7 @@ import { CustomerAuthService } from './customer-auth.service';
       },
     }),
   ],
-  controllers: [CustomerAuthController],
+  controllers: [CustomerAuthController, CustomerProfileController],
   providers: [CustomerAuthService, CustomerAuthGuard],
   // JwtModule is re-exported because @UseGuards(CustomerAuthGuard) in another
   // module instantiates the guard in that module's injector, where JwtService

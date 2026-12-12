@@ -1,19 +1,5 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  ParseBoolPipe,
-  Patch,
-  Query,
-  UseGuards,
-} from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiQuery,
-  ApiTags,
-} from '@nestjs/swagger';
+import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentPartner } from '../partner-auth/current-partner.decorator';
 import { PartnerAuthGuard } from '../partner-auth/partner-auth.guard';
 import type { PartnerTokenPayload } from '../partner-auth/partner-auth.guard';
@@ -68,24 +54,5 @@ export class AvailabilityController {
     @Body() dto: UpdateLocationDto,
   ): Promise<PartnerAvailability> {
     return this.availabilityService.updateLocationForPartner(partner.sub, dto);
-  }
-
-  @Get()
-  @ApiOperation({ summary: 'View every partner’s availability' })
-  @ApiQuery({ name: 'isOnline', required: false, type: Boolean })
-  @ApiQuery({ name: 'isAvailable', required: false, type: Boolean })
-  findAll(
-    @Query('isOnline', new ParseBoolPipe({ optional: true }))
-    isOnline?: boolean,
-    @Query('isAvailable', new ParseBoolPipe({ optional: true }))
-    isAvailable?: boolean,
-  ): Promise<PartnerAvailability[]> {
-    return this.availabilityService.findAll({ isOnline, isAvailable });
-  }
-
-  @Get(':partnerId')
-  @ApiOperation({ summary: "View one partner's availability" })
-  findOne(@Param('partnerId') partnerId: string): Promise<PartnerAvailability> {
-    return this.availabilityService.findOneByPartner(partnerId);
   }
 }

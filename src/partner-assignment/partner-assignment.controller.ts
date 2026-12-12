@@ -12,6 +12,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentPartner } from '../partner-auth/current-partner.decorator';
 import { PartnerAuthGuard } from '../partner-auth/partner-auth.guard';
 import type { PartnerTokenPayload } from '../partner-auth/partner-auth.guard';
+import { CronAuthGuard } from './cron-auth.guard';
 import { StartMatchingDto } from './dto/start-matching.dto';
 import { PartnerAssignmentService } from './partner-assignment.service';
 import type {
@@ -45,6 +46,8 @@ export class PartnerAssignmentController {
 
   @Post('sweep-expired')
   @HttpCode(HttpStatus.OK)
+  @UseGuards(CronAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Run the due work: lapsed offers, then scheduled dispatch',
     description:
@@ -57,6 +60,8 @@ export class PartnerAssignmentController {
   }
 
   @Get('sweep-expired')
+  @UseGuards(CronAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'The same sweep, for platform crons that can only issue a GET',
     description:
@@ -69,6 +74,8 @@ export class PartnerAssignmentController {
 
   @Post('bookings/:bookingId/start')
   @HttpCode(HttpStatus.OK)
+  @UseGuards(CronAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Run matching for a booking',
     description:

@@ -1,22 +1,8 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Param,
-  ParseBoolPipe,
-  Patch,
-  Post,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, ParseBoolPipe, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Service } from '../services/schemas/service.schema';
 import { ServicesService } from '../services/services.service';
 import { CategoriesService } from './categories.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './schemas/category.schema';
 
 @ApiTags('categories')
@@ -26,12 +12,6 @@ export class CategoriesController {
     private readonly categoriesService: CategoriesService,
     private readonly servicesService: ServicesService,
   ) {}
-
-  @Post()
-  @ApiOperation({ summary: 'Create a category' })
-  create(@Body() dto: CreateCategoryDto): Promise<Category> {
-    return this.categoriesService.create(dto);
-  }
 
   @Get()
   @ApiOperation({ summary: 'View all categories' })
@@ -61,27 +41,5 @@ export class CategoriesController {
   @ApiOperation({ summary: 'View one category by id' })
   findOne(@Param('id') id: string): Promise<Category> {
     return this.categoriesService.findOne(id);
-  }
-
-  @Patch(':id')
-  @ApiOperation({ summary: 'Update a category by id' })
-  update(
-    @Param('id') id: string,
-    @Body() dto: UpdateCategoryDto,
-  ): Promise<Category> {
-    return this.categoriesService.update(id, dto);
-  }
-
-  @Delete(':id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Delete a category by id' })
-  remove(@Param('id') id: string): Promise<void> {
-    return this.categoriesService.remove(id);
-  }
-
-  @Delete()
-  @ApiOperation({ summary: 'Delete all categories' })
-  removeAll(): Promise<{ deleted: number }> {
-    return this.categoriesService.removeAll();
   }
 }

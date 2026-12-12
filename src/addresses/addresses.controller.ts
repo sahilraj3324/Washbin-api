@@ -8,15 +8,9 @@ import {
   Param,
   Patch,
   Post,
-  Query,
   UseGuards,
 } from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiQuery,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentCustomer } from '../customer-auth/current-customer.decorator';
 import { CustomerAuthGuard } from '../customer-auth/customer-auth.guard';
 import type { CustomerTokenPayload } from '../customer-auth/customer-auth.guard';
@@ -26,10 +20,7 @@ import { UpdateMyAddressDto } from './dto/update-my-address.dto';
 import { OperationalAreasService } from './operational-areas.service';
 import type { ServiceabilityResult } from './operational-areas.service';
 import { AddressesService } from './addresses.service';
-import { CreateAddressDto } from './dto/create-address.dto';
-import { UpdateAddressDto } from './dto/update-address.dto';
-import { ADDRESS_LABELS, Address } from './schemas/address.schema';
-import type { AddressLabel } from './schemas/address.schema';
+import { Address } from './schemas/address.schema';
 
 @ApiTags('addresses')
 @Controller('addresses')
@@ -99,50 +90,5 @@ export class AddressesController {
     @Param('id') id: string,
   ): Promise<void> {
     return this.addressesService.removeForCustomer(customer.sub, id);
-  }
-
-  @Post()
-  @ApiOperation({ summary: 'Create an address' })
-  create(@Body() dto: CreateAddressDto): Promise<Address> {
-    return this.addressesService.create(dto);
-  }
-
-  @Get()
-  @ApiOperation({ summary: 'View addresses by customer or label' })
-  @ApiQuery({ name: 'customerId', required: false })
-  @ApiQuery({ name: 'label', required: false, enum: ADDRESS_LABELS })
-  findAll(
-    @Query('customerId') customerId?: string,
-    @Query('label') label?: AddressLabel,
-  ): Promise<Address[]> {
-    return this.addressesService.findAll({ customerId, label });
-  }
-
-  @Get(':id')
-  @ApiOperation({ summary: 'View one address by id' })
-  findOne(@Param('id') id: string): Promise<Address> {
-    return this.addressesService.findOne(id);
-  }
-
-  @Patch(':id')
-  @ApiOperation({ summary: 'Update an address by id' })
-  update(
-    @Param('id') id: string,
-    @Body() dto: UpdateAddressDto,
-  ): Promise<Address> {
-    return this.addressesService.update(id, dto);
-  }
-
-  @Delete(':id')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Delete an address by id' })
-  remove(@Param('id') id: string): Promise<void> {
-    return this.addressesService.remove(id);
-  }
-
-  @Delete()
-  @ApiOperation({ summary: 'Delete all addresses' })
-  removeAll(): Promise<{ deleted: number }> {
-    return this.addressesService.removeAll();
   }
 }
