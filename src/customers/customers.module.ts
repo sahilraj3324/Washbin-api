@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Customer, CustomerSchema } from './customer.schema';
-import { CustomersController } from './customers.controller';
 import { CustomersService } from './customers.service';
 
 @Module({
@@ -10,7 +9,6 @@ import { CustomersService } from './customers.service';
       { name: Customer.name, schema: CustomerSchema },
     ]),
   ],
-  controllers: [CustomersController],
   providers: [CustomersService],
   exports: [CustomersService],
 })

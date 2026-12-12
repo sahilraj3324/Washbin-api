@@ -44,6 +44,20 @@ $ pnpm run start:dev
 $ pnpm run start:prod
 ```
 
+## Protected scheduling endpoints
+
+Set a strong, randomly generated `CRON_SECRET` in every deployed environment.
+The matching sweep and manual matching-control endpoints require it as a
+bearer token and fail closed when it is missing. Vercel Cron automatically
+sends this header when the project has `CRON_SECRET` configured:
+
+```text
+Authorization: Bearer <CRON_SECRET>
+```
+
+Customer and partner access tokens are intentionally not accepted by these
+server-to-server endpoints.
+
 ## Run tests
 
 ```bash
@@ -96,4 +110,5 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
 # Washbin-api

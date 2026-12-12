@@ -12,6 +12,7 @@ import {
 import { Partner, PartnerSchema } from '../partners/partner.schema';
 import { Service, ServiceSchema } from '../services/schemas/service.schema';
 import { MatchingService } from './matching.service';
+import { CronAuthGuard } from './cron-auth.guard';
 import { PartnerAssignmentController } from './partner-assignment.controller';
 import { PartnerAssignmentService } from './partner-assignment.service';
 import {
@@ -37,7 +38,7 @@ import {
     forwardRef(() => BookingsModule),
   ],
   controllers: [PartnerAssignmentController],
-  providers: [MatchingService, PartnerAssignmentService],
+  providers: [CronAuthGuard, MatchingService, PartnerAssignmentService],
   exports: [PartnerAssignmentService, MatchingService],
 })
 export class PartnerAssignmentModule {}
